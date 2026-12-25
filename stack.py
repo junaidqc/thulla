@@ -1,6 +1,4 @@
-
 class Stack:
-
     def __init__(self):
         self.items = []
 
@@ -10,13 +8,11 @@ class Stack:
     def pop(self):
         if self.is_empty():
             return None
-
         return self.items.pop()
 
     def peek(self):
         if self.is_empty():
             return None
-
         return self.items[-1]
 
     def is_empty(self):
@@ -24,6 +20,12 @@ class Stack:
 
     def get_size(self):
         return len(self.items)
+
+    def to_list(self):
+        return list(self.items)
+
+    def clear(self):
+        self.items.clear()
 
     def display(self):
         if self.is_empty():
