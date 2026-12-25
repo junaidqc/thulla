@@ -1,21 +1,13 @@
-
-RANKS = {
-    1: "A", 2: "2", 3: "3",
-    4: "4", 5: "5", 6: "6",
-    7: "7", 8: "8", 9: "9",
-    10: "10", 11: "J", 12: "Q",
-    13: "K"
-}
-
-SUITS = ["Hearts", "Diamonds", "Clubs", "Spades"]
-
-RED_SUITS = ["Hearts", "Diamonds"]
-BLACK_SUITS = ["Clubs", "Spades"]
+from constants import RANKS, SUIT_SYMBOLS, RED_SUITS
 
 
 class Card:
-
     def __init__(self, rank, suit):
+        if rank not in RANKS:
+            raise ValueError("Rank must be between 1 and 13.")
+        if suit not in SUIT_SYMBOLS:
+            raise ValueError("Invalid card suit.")
+
         self.rank = rank
         self.suit = suit
 
@@ -28,22 +20,29 @@ class Card:
     def get_rank_name(self):
         return RANKS[self.rank]
 
-    def get_color(self):
-        if self.suit in RED_SUITS:
-            return "Red"
-        else:
-            return "Black"
-
-    def is_same_suit(self, other_card):
-        return self.suit == other_card.suit
-
-    def display(self):
-        print(self.get_rank_name(), "of", self.suit)
     def get_strength(self):
         if self.rank == 1:
             return 14
-
         return self.rank
 
+    def get_color(self):
+        if self.suit in RED_SUITS:
+            return "Red"
+        return "Black"
+
+    def short_name(self):
+        return f"{self.get_rank_name()}{SUIT_SYMBOLS[self.suit]}"
+
     def __str__(self):
-        return self.get_rank_name() + " of " + self.suit
+        return f"{self.get_rank_name()} of {self.suit}"
+
+    def __repr__(self):
+        return str(self)
+
+    def __eq__(self, other):
+        if not isinstance(other, Card):
+            return False
+        return self.rank == other.rank and self.suit == other.suit
+
+    def __hash__(self):
+        return hash((self.rank, self.suit))
